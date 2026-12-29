@@ -221,3 +221,33 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Proprietary and research data
+*.parquet
+*.csv
+*.tsv
+*.xlsx
+*.zip
+*.pkl
+*.duckdb
+*.sqlite
+*.h5
+*.feather
+
+# Research directories
+data/
+cache/
+cache_*/
+output/
+outputs/
+sec_zips/
+
+# Credentials and local configuration
+.env
+.env.*
+.pgpass
+credentials.json
+
+# Local development
+.vscode/
+.ipynb_checkpoints/

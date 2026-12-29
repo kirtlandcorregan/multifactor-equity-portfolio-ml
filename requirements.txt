@@ -1,0 +1,73 @@
+# Python dependencies for the original University of Michigan MADS Capstone project.
+# Original dependency specification prepared by Nikhil Jain, December 2026.
+#
+# This public repository contains selected notebooks from the full project.
+# Some dependencies apply to components of the private research pipeline.
+#
+# Supported Python versions: 3.11-3.13
+# Reference environment: Python 3.13
+# Install: python -m pip install -r requirements.txt
+#
+# Package versions reflect the original research environment.
+
+# --- Core data handling (every pipeline) ---------------------------------------
+pandas==2.2.3         # also the merge reference run
+numpy==2.4.6          # also the merge reference run. Keep below 2.5: NumPy 2.5 + pandas 2.2.3
+                      # prints DeprecationWarnings (e.g. 'generic' timedelta unit in resample);
+                      # 2.4.6 runs clean (tested Dec 7, Python 3.13)
+pyarrow==23.0.1       # Parquet I/O; version Phase 2 records for the reference run
+
+# --- Data access ----------------------------------------------------------------
+wrds==3.5.0           # FIN_01, Form 4 NB03-04; needs a WRDS account
+duckdb==2.0.0         # Form 4 NB03, local DuckDB checks
+huggingface_hub>=1.23,<2.0  # Form 4 NB02 optional download of the staged Form 4 file (needs HF_TOKEN);
+                            # matches NB02's install cell
+requests==2.34.2      # Form 4 NB01 SEC download
+
+# --- Modeling and evaluation ----------------------------------------------------
+scikit-learn==1.9.1   # required by LightGBM in Phases 1–4
+lightgbm==4.6.0       # gradient-boosted ranking models; version Phase 2 records for the reference run
+scipy==1.17.1         # installed with scikit-learn anyway; rank IC and statistical tests
+threadpoolctl==3.8.0  # imported directly in Phases 1–4
+
+# --- Figures --------------------------------------------------------------------
+matplotlib==3.10.0    # all charts; version Phase 2 records for the reference run
+
+# --- Notebook environment -------------------------------------------------------
+jupyterlab==4.6.6
+ipykernel==7.4.0      # also provides IPython.display
+ipywidgets==8.1.9     # needed by duckdb 2.x in Jupyter
+
+
+# ================================================================================
+# WRDS JupyterHub (FIN_01, FIN_02, StarMine features, Form 4 NB03-05 run there)
+# ================================================================================
+# In a notebook cell:  %pip install --user -r requirements.txt
+# (packages the WRDS image already has at the same version are skipped)
+
+
+# ================================================================================
+# Google Colab (Form 4 NB01-02 and the data merge are written to run there)
+# ================================================================================
+# Colab ships pandas, numpy, pyarrow, scikit-learn, statsmodels,
+# matplotlib, requests, lightgbm, xgboost and huggingface_hub, so do NOT
+# "pip install -r requirements.txt" there (it would reinstall pandas/numpy and force a
+# runtime restart).
+
+# Install only what is missing in the first cell:
+
+#     %pip install -q duckdb                      # if a notebook uses DuckDB
+#     %pip install -q "huggingface_hub>=1.23,<2.0"    # Form 4 NB02
+
+# google.colab (drive, userdata) exists only inside Colab; the notebooks detect it and
+# fall back to local paths / environment variables elsewhere. Not pip-installable.
+# Check versions with:  %pip show pandas pyarrow lightgbm
+
+
+# ================================================================================
+# Standard library modules used (no install needed and listed for completeness)
+# ================================================================================
+# bisect, collections, contextlib, datetime, fcntl (macOS/Linux only; on Windows use FIN_01's
+# RUN_ON_WINDOWS = True setting, PR 1), hashlib,
+# importlib, itertools, json, math, operator, os, pathlib, re, shutil, subprocess,
+# sys, tempfile, time, warnings, zipfile
